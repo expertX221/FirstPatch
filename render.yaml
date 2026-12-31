@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: firstpatch
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: node FirstPatch.mjs --test
+    startCommand: node FirstPatch.mjs
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
